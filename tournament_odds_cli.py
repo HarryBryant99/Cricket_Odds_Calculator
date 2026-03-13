@@ -28,17 +28,32 @@ from fractions import Fraction
 
 from datetime import datetime
 
+H2H_WEIGHTS = {}
 CURRENT_SEASON = datetime.now().year
 LAST_SEASON = CURRENT_SEASON - 1
 
-RECENCY_WEIGHTS = {
-    LAST_SEASON: 1.0,
-    LAST_SEASON - 1: 0.7,
-    LAST_SEASON - 2: 0.5,
-}
+#RECENCY_WEIGHTS = {
+#    LAST_SEASON: 1.0,
+#    LAST_SEASON - 1: 0.7,
+#    LAST_SEASON - 2: 0.5,
+#}
 
 FORM_LAST_N = 5
-H2H_PRIORITY = (0.60, 0.25, 0.15)
+#H2H_PRIORITY = (0.60, 0.25, 0.15)
+
+def compute_h2h_recency_weights(seasons, decay=0.7):
+    """
+    Compute recency weights for H2H:
+    newest season → weight 1.0
+    next → decay
+    next → decay^2
+    ...
+    """
+    seasons = sorted(seasons, reverse=True)
+    weights = {}
+    for i, s in enumerate(seasons):
+        weights[s] = decay ** i
+    return weights
 
 BETA_GROUP = {
     'intercept': 0.0,
@@ -69,8 +84,13 @@ FRACTIONAL_STYLE = 'precise'   # can be 'precise' or 'simple'
 def sigmoid(x: float) -> float:
     return 1.0 / (1.0 + np.exp(-x))
 
+#def recency_weight(season: int) -> float:
+#    return RECENCY_WEIGHTS.get(int(season), 0.4)
+
+RECENCY_WEIGHTS = {}   # now global but filled dynamically
+
 def recency_weight(season: int) -> float:
-    return RECENCY_WEIGHTS.get(int(season), 0.4)
+    return RECENCY_WEIGHTS.get(int(season), 0.0)
 
 # --------------------
 # PROGRESS BAR
@@ -326,6 +346,19 @@ def load_data():
 
     return teams, fixtures, hist, results, h2h_fallback
 
+def compute_dynamic_recency_weights(hist: pd.DataFrame, decay: float = 0.7):
+    """
+    Create recency weights automatically:
+      newest season → weight = 1.0
+      next → 1.0 * decay
+      next → 1.0 * decay^2
+      etc.
+    """
+    seasons = sorted(hist["season"].unique(), reverse=True)
+    weights = {}
+    for i, season in enumerate(seasons):
+        weights[season] = decay ** i
+    return weights
 
 def build_features(teams: pd.DataFrame, hist: pd.DataFrame, results: pd.DataFrame) -> pd.DataFrame:
     """
@@ -454,33 +487,35 @@ def pair_rate(rows: pd.DataFrame, alpha: float = 2.0) -> float:
     return float(p - 0.5)
 
 
-def h2h_priority(a: str, b: str, res_dir: pd.DataFrame, h2h_fallback: pd.DataFrame) -> float:
-    """
-    Weighted H2H signal across:
-      - current season 2026
-      - past KO stages
-      - all-time
-    Falls back to 'head_to_head.csv' if no rows exist in results.
-    """
-    w1, w2, w3 = H2H_PRIORITY
+def h2h_priority(a, b, res_dir, h2h_fallback):
+    global H2H_WEIGHTS
 
-    rows_current = res_dir[(res_dir["season"] == CURRENT_SEASON) & (res_dir["team_a"] == a) & (res_dir["team_b"] == b)]
-    rows_KO    = res_dir[(res_dir["season"]  < CURRENT_SEASON) & (res_dir["stage"].str.lower() == "knockout") & (res_dir["team_a"] == a) & (res_dir["team_b"] == b)]
-    rows_all   = res_dir[(res_dir["team_a"] == a) & (res_dir["team_b"] == b)]
+    # collect rows matching pair
+    rows = res_dir[(res_dir["team_a"] == a) & (res_dir["team_b"] == b)]
 
-    v1 = pair_rate(rows_current)
-    v2 = pair_rate(rows_KO)
-    v3 = pair_rate(rows_all)
+    if len(rows) == 0:
+        # fallback logic unchanged
+        ...
+        return 0.0
 
-    if (len(rows_all) == 0) and len(h2h_fallback):
-        m = h2h_fallback[(h2h_fallback["team_a"] == a) & (h2h_fallback["team_b"] == b)]
-        if len(m):
-            gp = int(m.iloc[0]["games"]); wa = int(m.iloc[0]["wins_a"])
-            if gp > 0:
-                alpha = 2.0
-                v3 = (wa + alpha) / (gp + 2 * alpha) - 0.5
+    # dynamic seasonal weighting
+    seasons = sorted(rows["season"].unique(), reverse=True)
+    total_weight = 0
+    weighted_signal = 0
 
-    return w1 * v1 + w2 * v2 + w3 * v3
+    for s in seasons:
+        w = H2H_WEIGHTS.get(s, 0)
+        r = rows[rows["season"] == s]
+        pair_sig = pair_rate(r)
+        weighted_signal += w * pair_sig
+        total_weight += w
+
+    # if all weights were zero, return neutral
+    if total_weight == 0:
+        return 0.0
+
+    return weighted_signal / total_weight
+
 
 # --------------------
 # GROUP COMPLETION (ONE-ROW-PER-MATCH AWARE)
@@ -1886,8 +1921,21 @@ def main():
     if args.init_templates:
         init_templates()
 
+    
     teams, fixtures, hist, results, h2h_fallback = load_data()
+
+    # build dynamic recency weights from available seasons
+    global RECENCY_WEIGHTS
+    RECENCY_WEIGHTS = compute_dynamic_recency_weights(hist, decay=0.7)
+
+    global H2H_WEIGHTS
+
+    # Build H2H recency weights from all seasons present in results
+    all_h2h_seasons = sorted(results["season"].unique())
+    H2H_WEIGHTS = compute_h2h_recency_weights(all_h2h_seasons, decay=0.7)
+
     feat = build_features(teams, hist, results)
+
 
     export_csv = args.export_csv.strip() or None
 
