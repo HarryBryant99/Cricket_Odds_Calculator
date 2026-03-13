@@ -1,0 +1,133 @@
+team_a,team_b,games,wins_a
+Aberystwth,Bala,1,0
+Aberystwth,Caernarfon,2,1
+Aberystwth,Cardiff,2,1
+Aberystwth,Colwyn Bay,2,1
+Aberystwth,Hay-on-Wye,1,1
+Aberystwth,Nantgaredig,1,0
+Aberystwth,Port Talbot,1,1
+Aberystwth,Tylwch,1,1
+Aberystwth,Holyhead,0,0
+Aberystwth,Swansea,1,1
+Aberystwth,Tenby,2,1
+Bala,Aberystwth,1,0
+Bala,Caernarfon,2,1
+Bala,Cardiff,3,1
+Bala,Colwyn Bay,2,1
+Bala,Hay-on-Wye,1,0
+Bala,Nantgaredig,1,0
+Bala,Port Talbot,2,1
+Bala,Tylwch,2,1
+Bala,Holyhead,2,2
+Bala,Swansea,2,1
+Bala,Tenby,2,2
+Caernarfon,Aberystwth,2,1
+Caernarfon,Bala,2,1
+Caernarfon,Cardiff,0,0
+Caernarfon,Colwyn Bay,1,0
+Caernarfon,Hay-on-Wye,1,0
+Caernarfon,Nantgaredig,1,0
+Caernarfon,Port Talbot,2,1
+Caernarfon,Tylwch,1,1
+Caernarfon,Holyhead,0,0
+Caernarfon,Swansea,1,1
+Caernarfon,Tenby,2,1
+Cardiff,Aberystwth,2,1
+Cardiff,Bala,3,2
+Cardiff,Caernarfon,0,0
+Cardiff,Colwyn Bay,3,3
+Cardiff,Hay-on-Wye,1,1
+Cardiff,Nantgaredig,1,1
+Cardiff,Port Talbot,3,2
+Cardiff,Tylwch,3,3
+Cardiff,Holyhead,3,3
+Cardiff,Swansea,2,2
+Cardiff,Tenby,1,0
+Colwyn Bay,Aberystwth,2,1
+Colwyn Bay,Bala,2,0
+Colwyn Bay,Caernarfon,1,1
+Colwyn Bay,Cardiff,3,0
+Colwyn Bay,Hay-on-Wye,0,0
+Colwyn Bay,Nantgaredig,2,2
+Colwyn Bay,Port Talbot,2,1
+Colwyn Bay,Tylwch,1,0
+Colwyn Bay,Holyhead,1,1
+Colwyn Bay,Swansea,3,2
+Colwyn Bay,Tenby,2,2
+Hay-on-Wye,Aberystwth,1,0
+Hay-on-Wye,Bala,1,1
+Hay-on-Wye,Caernarfon,1,1
+Hay-on-Wye,Cardiff,1,0
+Hay-on-Wye,Colwyn Bay,0,0
+Hay-on-Wye,Nantgaredig,0,0
+Hay-on-Wye,Port Talbot,2,2
+Hay-on-Wye,Tylwch,2,0
+Hay-on-Wye,Holyhead,1,0
+Hay-on-Wye,Swansea,0,0
+Hay-on-Wye,Tenby,1,0
+Nantgaredig,Aberystwth,1,1
+Nantgaredig,Bala,1,1
+Nantgaredig,Caernarfon,1,1
+Nantgaredig,Cardiff,1,0
+Nantgaredig,Colwyn Bay,2,0
+Nantgaredig,Hay-on-Wye,0,0
+Nantgaredig,Port Talbot,0,0
+Nantgaredig,Tylwch,0,0
+Nantgaredig,Holyhead,2,1
+Nantgaredig,Swansea,2,1
+Nantgaredig,Tenby,1,1
+Port Talbot,Aberystwth,1,0
+Port Talbot,Bala,2,1
+Port Talbot,Caernarfon,2,1
+Port Talbot,Cardiff,3,1
+Port Talbot,Colwyn Bay,2,1
+Port Talbot,Hay-on-Wye,2,0
+Port Talbot,Nantgaredig,0,0
+Port Talbot,Tylwch,3,3
+Port Talbot,Holyhead,1,0
+Port Talbot,Swansea,1,0
+Port Talbot,Tenby,2,1
+Tylwch,Aberystwth,1,0
+Tylwch,Bala,2,1
+Tylwch,Caernarfon,1,0
+Tylwch,Cardiff,3,0
+Tylwch,Colwyn Bay,1,1
+Tylwch,Hay-on-Wye,2,2
+Tylwch,Nantgaredig,0,0
+Tylwch,Port Talbot,3,0
+Tylwch,Holyhead,1,0
+Tylwch,Swansea,2,1
+Tylwch,Tenby,2,1
+Holyhead,Aberystwth,0,0
+Holyhead,Bala,2,0
+Holyhead,Caernarfon,0,0
+Holyhead,Cardiff,3,0
+Holyhead,Colwyn Bay,1,0
+Holyhead,Hay-on-Wye,1,1
+Holyhead,Nantgaredig,2,1
+Holyhead,Port Talbot,1,1
+Holyhead,Tylwch,1,1
+Holyhead,Swansea,1,0
+Holyhead,Tenby,0,0
+Swansea,Aberystwth,1,0
+Swansea,Bala,2,1
+Swansea,Caernarfon,1,0
+Swansea,Cardiff,2,0
+Swansea,Colwyn Bay,3,1
+Swansea,Hay-on-Wye,0,0
+Swansea,Nantgaredig,2,1
+Swansea,Port Talbot,1,1
+Swansea,Tylwch,2,1
+Swansea,Holyhead,1,1
+Swansea,Tenby,2,1
+Tenby,Aberystwth,2,1
+Tenby,Bala,2,0
+Tenby,Caernarfon,2,1
+Tenby,Cardiff,1,1
+Tenby,Colwyn Bay,2,0
+Tenby,Hay-on-Wye,1,1
+Tenby,Nantgaredig,1,0
+Tenby,Port Talbot,2,1
+Tenby,Tylwch,2,1
+Tenby,Holyhead,0,0
+Tenby,Swansea,2,1

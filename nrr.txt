@@ -1,0 +1,12 @@
+Holyhead: 3.01
+Aberystwyth: 1.13
+Nantgaredig: 0.68
+Tenby: -0.48
+Hay-on-Wye: -0.50
+Port Talbot: -1.77
+Swansea: 0.38
+Tylwch: -0.22
+Cardiff: -0.55
+Colwyn Bay: -0.91
+Bala: 0.36
+Caernarfon: -0.65

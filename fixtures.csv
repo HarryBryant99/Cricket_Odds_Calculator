@@ -1,0 +1,31 @@
+match_id,group,stage,team_a,team_b,venue,nr_prob
+A_Cardiff_vs_Port Talbot,A,Group,Cardiff,Port Talbot,Cardiff,0
+B_Bala_vs_Swansea,B,Group,Bala,Swansea,Bala,0
+A_Aberystwyth_vs_Hay-on-Wye,A,Group,Aberystwyth,Hay-on-Wye,Aberystwyth,0
+B_Nantgaredig_vs_Caernarfon,B,Group,Nantgaredig,Caernarfon,Nantgaredig,0
+A_Holyhead_vs_Colwyn Bay,A,Group,Holyhead,Colwyn Bay,Holyhead,0
+B_Tenby_vs_Tylwch,B,Group,Tenby,Tylwch,Tenby,0
+A_Port Talbot_vs_Aberystwyth,A,Group,Port Talbot,Aberystwyth,Port Talbot,0
+B_Caernarfon_vs_Tylwch,B,Group,Caernarfon,Tylwch,Caernarfon,0
+A_Holyhead_vs_Cardiff,A,Group,Holyhead,Cardiff,Holyhead,0
+B_Swansea_vs_Tenby,B,Group,Swansea,Tenby,Swansea,0
+A_Colwyn Bay_vs_Hay-on-Wye,A,Group,Colwyn Bay,Hay-on-Wye,Colwyn Bay,0
+B_Nantgaredig_vs_Bala,B,Group,Nantgaredig,Bala,Nantgaredig,0
+A_Colwyn Bay_vs_Aberystwyth,A,Group,Colwyn Bay,Aberystwyth,Colwyn Bay,0
+B_Caernarfon_vs_Tenby,B,Group,Caernarfon,Tenby,Caernarfon,0
+A_Holyhead_vs_Port Talbot,A,Group,Holyhead,Port Talbot,Holyhead,0
+B_Nantgaredig_vs_Swansea,B,Group,Nantgaredig,Swansea,Nantgaredig,0
+A_Hay-on-Wye_vs_Cardiff,A,Group,Hay-on-Wye,Cardiff,Hay-on-Wye,0
+B_Tylwch_vs_Bala,B,Group,Tylwch,Bala,Tylwch,0
+A_Port Talbot_vs_Colwyn Bay,A,Group,Port Talbot,Colwyn Bay,Port Talbot,0
+B_Bala_vs_Tenby,B,Group,Bala,Tenby,Bala,0
+A_Hay-on-Wye_vs_Holyhead,A,Group,Hay-on-Wye,Holyhead,Hay-on-Wye,0
+B_Swansea_vs_Caernarfon,B,Group,Swansea,Caernarfon,Swansea,0
+A_Cardiff_vs_Aberystwyth,A,Group,Cardiff,Aberystwyth,Cardiff,0
+B_Tylwch_vs_Nantgaredig,B,Group,Tylwch,Nantgaredig,Tylwch,0
+A_Aberystwyth_vs_Holyhead,A,Group,Aberystwyth,Holyhead,Aberystwyth,0
+B_Tenby_vs_Nantgaredig,B,Group,Tenby,Nantgaredig,Tenby,0
+A_Hay-on-Wye_vs_Port Talbot,A,Group,Hay-on-Wye,Port Talbot,Hay-on-Wye,0
+B_Tylwch_vs_Swansea,B,Group,Tylwch,Swansea,Tylwch,0
+A_Cardiff_vs_Colwyn Bay,A,Group,Cardiff,Colwyn Bay,Cardiff,0
+B_Bala_vs_Caernarfon,B,Group,Bala,Caernarfon,Bala,0
